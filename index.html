@@ -1,0 +1,132 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>人工智能通识 · 期末复习</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f6fa;color:#242746;font:16px/1.7 system-ui;margin:0}main{max-width:920px;margin:auto;padding:22px 16px 60px}header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{margin-bottom:20px;font-weight:700}small,footer{font-size:13px;color:#656782}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #dddff0;border-radius:13px;background:white;padding:10px 14px;cursor:pointer}button:hover{border-color:#7662d5}button:disabled{cursor:default;opacity:.65}.primary{background:#5244b7;color:white;border-color:transparent}section,article,details{padding:clamp(16px,4vw,32px);border-radius:22px;background:white;margin:14px 0}section{background:linear-gradient(115deg,#292357,#5946a5);color:white;position:relative;overflow:hidden}svg{position:absolute;right:-18px;top:4px;width:36%;height:95%;pointer-events:none}section button{background:#baf5dc;color:#163a40;font-weight:bold;border:none}h1,h2,h3{line-height:1.5;margin:10px 0 16px}h1{font-size:clamp(23px,5vw,36px)}h2{font-size:20px}h3{font-size:18px}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px;margin:14px 0}.card,.opt{text-align:left;padding:18px}.card b{color:#6454ba;margin-right:12px}.card small{display:block;margin:6px 0}progress{width:100%;height:9px;accent-color:#5d4cc0}summary{cursor:pointer;font-weight:bold}details{padding:16px}p{margin:10px 0}input,textarea,.opt{display:block;width:100%;margin:10px 0;cursor:auto}.opt{cursor:pointer;padding:13px}.good,#result{background:#e2f8ee;color:#174d43}.bad{background:#ffe6ee;color:#8a2646}#result:not(:empty){padding:16px;border-radius:14px;margin:15px 0;white-space:pre-wrap;overflow-wrap:anywhere}#result.error{background:#ffedf2;color:#842d4b}footer{margin-top:24px}select{max-width:100%}button:disabled.good,button:disabled.bad{opacity:1}@media(max-width:550px){svg{width:27%;right:-9px;top:30px}section p{width:75%}nav button{padding:9px 11px}}
+</style><main><header><span>✳　人工智能通识</span><button onclick="home()">复习首页</button></header><div id="app"></div><footer>进度保存在当前浏览器 · 练习根据课堂与教材配套资料改编，题型与数量仅供自测。</footer></main>
+<script>
+const raw=`
+#感知机与异或|课堂照片 · 第四讲上
+预测正确时，感知机学习规则怎样处理权重？|保持不变 增加学习率 全部归零 取相反数|更新量 η(y−ŷ)x 中，真实标签与预测相等，差为零。
+净输入为 −0.6，用 sign 输出 ±1，预测为？|-1 0 1 -0.6|负数映射到 −1，正数映射到 +1。
+w=(1,−2)，x=(3,2)，偏置为 0，净输入为 ____。|-1|逐项相乘再相加，1×3−2×2=−1。
+真实值 +1，预测 −1，η=0.1，输入分量为 3，对应权重增加 ____。|0.6|套课堂公式 Δw=0.1×[1−(−1)]×3。注意差值为 2。
+w=0.4，x=2，y=−1，ŷ=1，η=0.1，更新后 w=____。|0/0.0|Δw=0.1×(−2)×2=−0.4，加到原权重上。
+把偏置写成 w₀ 时，通常令 x₀=____。|1|这样 w₀x₀ 就是偏置。错分时偏置也按同一规则调整。
+单层感知机对哪类训练集有有限步收敛保证？|线性可分 标签随机 任意二分类 异或数据|存在能把两类严格分开的超平面是关键条件。
+下列哪种逻辑关系不能用单层阈值感知机表示？|异或 与 或 非|异或的同类点位于正方形对角，无法用一条直线分开。
+多层网络只做仿射变换，最终等价于什么？|一次仿射变换 二次函数 任意曲面 聚类算法|将两层展开，B(Ax+b)+c=BAx+(Bb+c)。
+打破多层线性叠加限制的关键是引入 ____ 激活函数。|非线性|隐藏层可对特征空间进行弯折、重组，使后续线性分类更有效。
+在三维空间，线性分类器的决策边界通常是？|平面 直线 球面 单点|w·x+b=0 在二维是直线，高维统称超平面。
+!为什么多层感知机能解决 XOR？请结合四个点说明。||① (0,0)、(1,1) 为负类，另两点为正类，一条直线分不开。② 单纯叠加线性变换仍是线性变换。③ 令 s=x₁+x₂，两个隐藏单元分别判断 s 是否大于 0.5 和 1.5。④ 两个输出相减，只在 s=1 时得到 1。非线性阈值让输出层可以分开两类。
+!写出感知机训练流程，并说明何时可能来回震荡。||① 初始化权重和偏置，逐个读入带 ±1 标签的样本。② 用 ŷ=sign(w·x+b) 预测。③ 正确就跳过，错分时令 w←w+η(y−ŷ)x，b←b+η(y−ŷ)。④ 重复到整轮无错或达到轮数上限。线性可分时可收敛，异或数据上修正一个点可能又分错另一个。
+#深度学习与网络|第四讲上下 · 两书第 5 章
+ReLU(−3) 等于 ____。|0|ReLU(x)=max(0,x)，正半轴保留原值。
+Sigmoid(0) 等于 ____。|0.5/½|代入 1÷(1+e⁰)，得到二分之一。
+BP 计算梯度主要依据什么？|链式法则 贝叶斯公式 欧氏距离 多数投票|从损失出发，逐层乘局部导数，得到各参数的梯度。
+梯度为 3，参数为 2，学习率 0.1，一步梯度下降后为 ____。|1.7|参数沿负梯度方向移动，2−0.1×3=1.7。
+隐藏层神经元初始权重完全相同可能导致什么？|无法打破对称性 自动防止过拟合 梯度必然爆炸 样本数量减少|相同连接和梯度会使不同单元学到重复特征。
+卷积核在图像不同位置复用同一组参数，称为 ____。|权值共享/权重共享/参数共享|同一个边缘检测器能在不同位置使用，减少独立参数。
+5×5 输入，3×3 卷积核，步长 1，无填充，输出边长为 ____。|3|每个方向有 5−3+1 个合法起点。
+窗口 [1,3,2,6] 做平均池化的结果为 ____。|3|四项相加除以 4。若改成最大池化则取 6。
+需要保留局部最强响应，应选？|最大池化 平均池化 全连接 随机初始化|每个窗口取最大值，步长较大时还会缩小特征图。
+哪种结构把上一时刻的隐藏状态传给下一时刻？|RNN 普通全连接层 决策树 K均值|循环结构把历史信息带入当前计算，适合序列。
+LSTM 引入门控主要是为了改善什么？|长程依赖学习 图像分辨率 样本标注速度 类别不平衡|遗忘门、输入门和输出门控制信息保留与读取。
+ResNet 将输入直接加到残差分支，若 x=3，F(x)=2，和为 ____。|5|跳跃连接输出 x+F(x)，给梯度提供更直接的通道。
+GAN 中负责判断样本真假的网络叫 ____。|判别器/判别网络/判别模型|生成器尝试生成逼真样本，判别器学习区分真实和生成样本。
+!以猫狗分类为例，说明 CNN 如何从像素得到类别。||① 将图片统一尺寸并归一化。② 卷积核局部扫描并共享权重，浅层提取边缘，深层组合成耳朵等特征。③ ReLU 引入非线性，池化压缩空间尺寸。④ 分类层输出类别分数，通过损失和反向传播训练，最后在独立测试集评估。
+!区分前向传播、反向传播和梯度下降，说明学习率的影响。||前向传播逐层计算预测，再与标签比较得到损失。反向传播用链式法则从后向前计算梯度。梯度下降按 θ←θ−η∇L 更新参数。学习率过大可能越过低点甚至发散，过小则收敛慢。
+#机器学习与评估|概论第 4 章 · 教程第 7 章
+根据已标注的合格与不合格样本训练质检模型属于？|监督学习 无监督学习 强化学习 规则枚举|有目标标签，且输出是离散类别，因此是监督分类。
+预测食品剩余保质天数的连续值属于 ____ 任务。|回归|预测具体数值用回归，判断是否过期用分类。
+按无标签顾客的消费相似性分组属于？|聚类 回归 强化学习 二分类|聚类依据样本之间的相似性自动分组。
+智能体通过环境奖励学习策略属于 ____。|强化学习|目标通常是最大化累积回报。
+调节超参数时优先用哪个集合比较方案？|验证集 测试集 全部数据 预测结果集|训练集拟合模型，验证集选方案，测试集留作最终评估。
+训练准确率很高，验证准确率明显低，最可能是 ____。|过拟合|模型记住训练细节，泛化差。可增加数据、正则化或早停。
+标准化的均值和方差应从哪里估计？|仅训练集 仅测试集 全部数据 每个测试样本|先划分再拟合预处理步骤，避免测试信息泄漏。
+KNN 取最近 5 个邻居，其中 3 个属甲类，等权投票结果为 ____。|甲/甲类|甲占多数。距离易受特征量纲影响。
+K-means 更新簇中心通常取什么？|簇内样本均值 最远样本 类别标签 梯度符号|交替执行分配最近中心、更新均值，直至稳定或达到上限。
+预测阳性 20 个，实际命中 15 个，精确率为 ____ %。|75/75%|精确率看预测阳性中有多少是真的，15÷20。
+实际阳性 30 个，检出 24 个，召回率为 ____ %。|80/80%|召回率看实际阳性被找回的比例，24÷30。
+!一千件食品中仅十件有缺陷，模型全部判为正常。如何评价？||准确率为 990÷1000=99%，但缺陷召回率为 0，漏掉全部风险。应把缺陷设为正类，结合混淆矩阵、召回率和精确率评估。可在训练集增加缺陷样本或提高其权重，在验证集调整阈值，再用独立测试集检验。
+#安全、伦理与大模型|第八讲 · 教程第 6 章
+面对轻微输入扰动就判断错误，暴露出模型哪项不足？|鲁棒性 存储容量 并行度 带宽|鲁棒性衡量模型面对噪声或扰动时表现是否稳定。
+系统自身的模型缺陷属于哪类风险？|内生风险 衍生风险 市场竞争 就业替代|内生关注数据、算法和模型本身，衍生关注应用后对社会等的影响。
+招聘模型对不同群体误拒率差异很大，首先应检查？|公平性 压缩率 通信延迟 图像尺寸|总体准确率可能掩盖群体间的系统性差异。
+模型编造不存在的文献且表述流畅，常称为 ____。|幻觉/模型幻觉/大模型幻觉|语言流畅不保证真实，需要核验标题、作者与原文。
+为回答问题先检索资料再交给模型生成，简称 ____。|RAG/检索增强生成|检索提供外部依据，仍需检查生成内容是否符合来源。
+下列哪种提示最便于核验？|限定材料并要求标明出处 要求语气肯定 要求尽量写长 禁止提及不确定性|明确任务、材料、输出格式与缺失信息的处理方式。
+采集与任务直接相关的最少数据体现 ____ 原则。|数据最小化/最小必要/最小化|还要限制用途、访问权限与保存期限。
+!用校园人脸识别说明安全与伦理风险，提出评估和改进办法。||收益是通行方便。模板泄露属于数据安全风险，不同人群误拒率差异涉及公平，强制刷脸还影响选择权。部署前测试误识率、拒识率及群体差异，限制采集与访问，设置删除期限。提供刷卡替代和人工申诉，上线后持续审计。
+!如何降低用大模型写课程报告时的出错风险？||先划定可用资料，删除个人敏感信息。提示模型仅依据材料列出观点与出处，不确定处留空。逐条回查原文并复算数据，识别虚构引用与偏见。按课程要求说明工具使用情况，由作者负责最终内容。
+#导论、推理与应用|概论第 1、2、6、7 章 · 教程第 1 章
+通常把哪次会议视作人工智能学科诞生的标志？|达特茅斯会议 索尔维会议 布雷顿森林会议 巴黎和会|1956 年达特茅斯夏季研究项目是常见时间考点。
+通过对话判断机器表现是否像人，被称为 ____。|图灵测试/图灵试验|评估外在表现，不能直接证明机器具有意识。
+用逻辑规则表示知识并推演的是？|符号主义 连接主义 行为主义 随机采样|符号主义强调显式知识和逻辑推理。
+用大量神经元连接和权重学习知识的是 ____ 学派。|连接主义|行为主义则重视智能体与环境的交互。
+专家系统中负责调用规则推出结论的是 ____。|推理机/推理引擎|知识库存储领域事实和规则，推理机执行推理。
+无权图中按层扩展、寻找最少边数路径的是？|广度优先搜索 深度优先搜索 梯度下降 K近邻|队列先进先出，先扩展距离小的节点。
+知识图谱常用实体、关系、实体构成一个 ____。|三元组|例如牛奶—含有—乳糖，两个节点由有向关系连接。
+图像中同时给出苹果的位置框和类别属于？|目标检测 图像分类 语音合成 文本摘要|分类只回答是什么，检测还回答在哪里，分割进一步给出像素区域。
+把一段录音转成文字属于 ____。|语音识别/ASR/自动语音识别|反过来从文字生成语音叫语音合成。
+!对比三大学派，举例说明它们如何处理问题。||符号主义用事实和规则推理，如专家系统根据症状匹配规则。连接主义从数据中调整网络权重，如用 CNN 识别图像。行为主义强调感知、行动与环境反馈，如机器人在交互中学习避障。实际系统可结合多种方法。
+#计算平台与物联网|教程第 3、4 章
+大量矩阵运算适合哪种硬件并行加速？|GPU 机械硬盘 路由器 麦克风|大量相似运算可分配给多个计算单元同时执行。
+云平台把一台物理机划分为多个逻辑运行环境的技术叫 ____。|虚拟化/虚拟化技术|虚拟机共享物理资源并相互隔离，便于弹性调度。
+物联网中温度传感器采集数据属于哪一层？|感知层 网络层 应用层 展示界面|感知层采集，网络层传输，应用层分析并提供服务。
+利用射频进行非接触式物品识别的技术简称 ____。|RFID|标签保存标识，读写器读取，可用于产品追溯。
+在摄像头附近处理视频以降低往返延迟属于？|边缘计算 集中云计算 离线归档 数据标注|在数据产生处附近计算，减少原始数据上传。
+!设计一个食品冷链监控方案，说明物联网和 AI 各做什么。||感知层用温度传感器采集数据，用 RFID 关联批次。网络层上传时间和温度。应用层用历史数据训练异常检测模型，结合阈值发出预警。边缘设备在断网时本地报警，云端汇总追溯，人工复核异常。
+#Python 选练|概论第 3 章 · 教程第 2 章 · 配套源码
+print(sum(range(1, 6, 2))) 输出 ____。|9|依次取 1、3、5，右端点 6 不包含。
+a=[2,4,6,8]；print(a[1:3]) 输出 ____。|[4,6]|索引从 0 开始，取 1 和 2，不取 3。
+a=[1,2]；b=a；b.append(3) 后 len(a) 为 ____。|3|两个变量指向同一列表，append 原地修改它。
+哪条语句跳过本轮剩余代码并进入下一轮？|continue break return pass|break 终止循环，return 结束函数，pass 为空操作。
+哪一种数据类型通常用键来取值？|dict tuple list str|字典由键值对组成，例如 scores['AI']。
+print(17//5,17%5) 的两个结果依次是？|3和2 2和3 3.4和2 3和0|// 向下取整，% 取余数。
+def mean(a): return sum(a)/____(a)  应填哪个函数名？|len|用总和除以元素数，前提是列表非空。
+用 NumPy 创建数组，已写 import numpy as np，应补全 np.____([1,2])。|array|array 把列表转换为数组，数组的乘法默认逐元素进行。
+!写函数统计列表中大于等于 60 的成绩个数，用 [59,60,85] 验证。||def count_pass(scores):~    n = 0~    for x in scores:~        if x >= 60:~            n += 1~    return n~~print(count_pass([59, 60, 85]))  # 2~# 注意包含 60，return 放在循环外，空列表返回 0。
+`,topics=[],all=[],app=document.querySelector('#app'),types=['单选','填空','论述','Python']
+let state=JSON.parse(localStorage.aiReview1||'{}'),list,pos,score,mode,filter=0
+for(let s of raw.trim().split('\n')){
+let [q,a,e]=s.split('|')
+if(q.startsWith('#'))topics.push([q.slice(1),a])
+else all.push({id:all.length,c:topics.length-1,q:q.replace(/^!/,''),a:a.split(' '),e:e.replaceAll('~','\n'),k:!a?2:a.includes(' ')?0:1})
+}
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const right=x=>state[x.id]===1,wrong=x=>state[x.id]===-1,group=c=>all.filter(x=>x.c===c)
+function home(){
+let n=all.filter(right).length,w=all.filter(wrong).length
+app.innerHTML=`<section><svg viewBox="0 0 250 190">${[0,1,2,3].map((v,i)=>[0,1,2].map(j=>`<path stroke="#d8cbff" opacity=".42" d="M24 ${42+j*52}L120 ${20+i*50}L215 ${45+j*50}"/>`).join('')).join('')}${[3,4,3].map((n,i)=>Array.from({length:n},(_,j)=>`<circle cx="${24+i*96}" cy="${(i===1?20:44)+j*50}" r="10" fill="${i===1?'#c5b4ff':'#baf5dc'}"/>`).join('')).join('')}</svg>
+<small style="color:#c9c3ff">期末复习　 /　 已掌握 ${n} 题，共 ${all.length} 题</small><h1>先攻克感知机</h1><p>课堂重点 · 错分调权、非线性与 XOR</p><button onclick="start(group(0))">开始重点练习　→</button></section>
+<nav><button class=primary onclick="start(shuffle(all).slice(0,10))">随机 10 题</button><button onclick="start(all.filter(wrong))" ${w?'':'disabled'}>错题本 · ${w}</button><button onclick="start(all.filter(x=>!state[x.id]))" ${n+w===all.length?'disabled':''}>继续未做</button></nav>
+<details><summary>考前速记　·　展开看公式与易错点</summary>
+<p><b>感知机</b>　先算 a=Σwᵢxᵢ+b，再取符号。错分才改，Δwᵢ=η(y−ŷ)xᵢ。课堂标签用 ±1，所以错分时差值是 ±2。</p>
+<p><b>异或</b>　同类点在对角线上 → 单条直线分不开 → 隐藏层用非线性激活重新表示样本 → 输出层线性分类。</p>
+<p><b>神经网络</b>　前向算损失，反向算梯度，优化器更新权重。CNN 看局部，RNN 记顺序，ResNet 加捷径，GAN 让生成器和判别器对抗。</p>
+<p><b>计算</b>　普通卷积输出边长 = ⌊(输入边长 + 2×填充 − 核边长) ÷ 步长⌋ + 1。最大池化取最大值，平均池化求均值。</p>
+<p><b>指标</b>　精确率看预测为正的样本，召回率看实际为正的样本。记成“报出的有多准，该找的找全没”。</p>
+<p><b>论述</b>　先定义，再讲机制，用案例解释结果。伦理题写清谁受影响、怎么衡量风险、怎么改进。</p></details>
+<nav><h2>按章节复习</h2><select aria-label="题型" onchange="filter=+this.value;home()">${['全部题型','单选','填空','论述 / 编程'].map((s,i)=>`<option value=${i} ${filter===i?'selected':''}>${s}</option>`).join('')}</select></nav>
+<div id=grid>${topics.map(([s,d],i)=>{let a=pick(i),m=a.filter(right).length;return `<button class=card onclick="start(pick(${i}))"><b>0${i+1}</b><strong>${s}</strong><small>${d}</small><progress max="${a.length}" value="${m}"></progress><nav><small>已掌握 ${m} / ${a.length}</small>→</nav></button>`}).join('')}</div><button onclick="start(all.filter(x=>!filter||x.k===filter-1))">连练全部章节 · ${filter?['单选','填空','论述 / 编程'][filter-1]:'所有题型'}</button>`
+scrollTo(0,0)}
+function pick(i){return group(i).filter(x=>!filter||x.k===filter-1)}
+function start(a){list=a;score=pos=0;show()}
+function show(){
+scrollTo(0,0)
+if(pos===list.length){app.innerHTML=`<article><h2>本轮掌握 ${score} / ${pos}</h2><p>未掌握的题已收进错题本，重做答对后会自动移出。</p><nav><button onclick="home()">回首页</button>${score<pos?'<button class=primary onclick="start(list.filter(wrong))">重做本轮错题</button>':''}</nav></article>`;return}
+let x=list[pos],a=shuffle(x.a)
+app.innerHTML=`<nav><small>${topics[x.c][0]} · ${x.k===2&&x.c===6?'编程':types[x.k]}</small>${pos+1} / ${list.length}</nav><progress value="${pos+1}" max="${list.length}"></progress><article><h3>${x.q}</h3><div id=answers>${!x.k?a.map((s,i)=>`<button class=opt>${'ABCD'[i]}　${s}</button>`).join(''):x.k===1?'<input placeholder="填写答案" autocomplete=off><button class=primary>核对答案</button>':'<textarea rows=6 placeholder="先写下要点，也可以口述后对照"></textarea><button class=primary>查看参考答案</button>'}</div><div id=result></div><nav id=actions></nav></article><small>复习出处 · ${topics[x.c][1]}</small>`
+let area=document.querySelector('#answers'),bs=[...area.querySelectorAll('button')],r=document.querySelector('#result'),act=document.querySelector('#actions'),field=area.querySelector('input,textarea')
+function mark(ok){state[x.id]=ok?1:-1;localStorage.aiReview1=JSON.stringify(state);score+=+ok;act.innerHTML=`<small>${ok?'已掌握':'已加入错题本'}</small><button class=primary onclick="pos++;show()">${pos+1===list.length?'查看结果':'下一题 →'}</button>`}
+let norm=s=>s.normalize('NFKC').toLowerCase().replace(/\s/g,'').replaceAll('−','-')
+bs.forEach((b,i)=>b.onclick=()=>{
+bs.forEach(z=>z.disabled=true);if(field)field.disabled=true
+if(x.k===2){r.textContent=x.e;act.innerHTML='<button>还需复习</button><button class=primary>已掌握</button>';[...act.children].forEach((z,j)=>z.onclick=()=>mark(!!j));return}
+let ok=x.k?x.a[0].split('/').some(s=>norm(s)===norm(field.value))||(x.id===14&&field.value.trim()==='1/2'):a[i]===x.a[0]
+if(!x.k){bs[a.indexOf(x.a[0])].classList.add('good');if(!ok)b.classList.add('bad')}
+r.className=ok?'':'error';r.textContent=(ok?'答对了':'再看一遍')+'　·　'+x.a[0].split('/')[0]+'\n'+x.e;mark(ok)
+})
+if(x.k===1)field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)bs[0].click()}
+}
+home()
+</script></html>
