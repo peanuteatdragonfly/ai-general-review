@@ -1,0 +1,123 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>大学语文 · 期末复习</title>
+<style>
+*{box-sizing:border-box}body{background:#faf7f1;color:#392f40;font:16px/1.75 system-ui;margin:auto;padding:22px 16px 80px;max-width:900px}a,small,b{color:#85415c}a{text-decoration:none}header{margin:18px 0;background:#eddce6;border-radius:24px;padding:24px;position:relative;overflow:hidden}svg{position:absolute;right:2%;top:5%;width:32%;max-height:92%}h1{font:700 38px serif;margin:10px 0}h2{font-size:20px}button,input,textarea,select{font:inherit;border:none;border-radius:13px;background:white;color:inherit;padding:10px 14px;margin:4px 4px 4px 0;cursor:pointer}button:hover,.on{background:#71334f;color:white}section,details{padding:18px;background:white;border-radius:18px;margin:12px 0;border:1px solid #eee6df}summary{cursor:pointer;font-weight:bold}summary b{margin-right:12px}small{display:block}input,textarea,.opt{width:100%;background:#f6f3f0;text-align:left;cursor:text}textarea{height:190px}.opt{cursor:pointer}.note{padding:16px;background:#def0e8;border-radius:14px;margin:12px 0;white-space:pre-line}progress{accent-color:#87415e;width:54%;height:10px}nav{display:flex;flex-wrap:wrap}nav button{font-size:15px;padding:8px 11px}#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(325px,100%),1fr));gap:10px;align-items:start}details{margin:0}details p{border-top:1px solid #eee;padding-top:10px}footer{font-size:13px;color:#726571;margin-top:22px}
+</style>
+<a href="../study/">← 期末复习导航</a>
+<header><svg viewBox="0 0 210 150" fill="none" stroke="#5d394f" stroke-width="3" stroke-linejoin="round"><circle cx="130" cy="75" r="68" fill="#f8e9b6" stroke="none"/><g transform="rotate(-9 100 80)"><path fill="#7fb9aa" d="M20 36H183V132H20Z"/><path fill="ivory" d="M101 40Q70 17 27 26V120Q70 111 101 130Q137 112 177 120V26Q130 16 101 40V130"/><path d="M39 48L86 55M39 62L86 69M39 76L76 82M118 61L160 53M118 74L160 66M118 87L146 81"/><path fill="#ce6981" d="M138 25V52L149 43L157 49V23Z"/></g></svg>
+<small>期末复习　/　16 讲</small><h1>大学语文</h1><div id="stat"></div><progress id="bar"></progress></header>
+<nav id="tabs"></nav><main id="main"></main><footer>范围依据课堂 PPT 与教材目录。旧笔记和往届题型仅供参考，练习均为自编，题量、分值和必背篇目以课堂通知为准。进度与草稿保存在当前浏览器。</footer>
+<script>
+const chapters=`诗骚传统|5|君子于役 静女 无衣 涉江 湘夫人 国殇|《诗经》按乐调分风、雅、颂。赋直接铺陈，比以彼物比此物，兴先言他物引出所咏。楚辞多用“兮”，句式灵活。|《君子于役》写鸡归巢、牛羊下山，为什么不直接写人？|牲畜按时归来，服役的人却归期不定。黄昏的日常秩序反衬等待的漫长，结尾转为担心他饥渴，使思念有了生活细节。|《无衣》所属国风|秦风 魏风 郑风 周南
+史传纪事|27|鞌之战 晋灵公不君 赵氏孤儿|《左传》依年编排，《战国策》分国叙事，《史记》以人物为中心，分本纪、表、书、世家、列传。|《晋灵公不君》怎样让评价有说服力？|开头以“不君”定调，接着写厚敛、弹人、杀宰夫。由百姓到近侍，具体动作让读者看见权力如何伤人，再以臣下进谏形成对照。|《左传》的体例|编年体 纪传体 国别体 纪事本末体
+政论奏疏|50|谏逐客书 谏太宗十思疏|李斯向秦王反对逐客，魏征劝唐太宗居安思危。读奏疏要辨明受众、主张和利害。|李斯为什么要列举珠玉、音乐？|先让秦王承认自己乐于接受异国珍宝，再对照用人只看籍贯的做法，揭出标准矛盾，最后指出逐客会削弱秦国并资助敌国。|《谏太宗十思疏》的作者|魏征 李斯 贾谊 晁错
+古风近体|70|东门行 饮酒二十首（其五） 宣州谢朓楼饯别校书叔云 秋兴八首（其六） 和子由渑池怀旧 关山月 岳鄂王墓 圆圆曲|近体诗讲究平仄与押韵。律诗通常八句，中间两联一般对仗。古体诗格律较自由。|苏轼用雪泥鸿爪怎样写人生？|飞鸿偶然在雪泥上留爪印，飞走后方向难定。爪印把旧游的痕迹写得可见，雪会消融又暗示行踪无常。末尾回忆蹇驴，落回兄弟共同经历。|律诗第三、四句合称|颔联 首联 颈联 尾联
+雅词俗曲|93|破阵子（四十年来家国） 临江仙·夜归临皋 一剪梅（红藕香残玉簟秋） 摸鱼儿（更能消几番风雨） 一枝花·不伏老 寿阳曲·远浦帆归|词牌规定曲调和句式。元散曲有小令、套数，可用衬字。关汉卿用口语和夸张塑造自我。|如何理解“不伏老”的自我形象？|“蒸不烂、煮不熟”等短语层层叠加，把自己比作铜豌豆。口语节奏强化不肯屈服的姿态。评价时可区分对世俗规范的挑战与具体生活态度。|《摸鱼儿·更能消几番风雨》的作者|辛弃疾 苏轼 李煜 秦观
+散文骈赋|111|归田赋 阿房宫赋 张中丞传后叙 超然台记|赋常铺陈体物，骈文重对偶声律。读文章要看描写如何过渡到议论。|《阿房宫赋》如何由写宫殿转向兴亡之论？|先铺陈建筑、宫人、珍宝，再把负栋之柱与农夫等逐项比较，让奢华显出民力代价。末段由秦亡警醒后人，完成借古讽今。|《张中丞传后叙》的作者|韩愈 柳宗元 苏轼 杜牧
+古典小说|134|盘古开天地 女娲造人 王仲宣好驴鸣 子猷访戴 曹操煮酒论英雄 晴雯撕扇 连城|神话承载早期群体对世界的解释。志人小说重言行风度，志怪小说多写奇异。章回小说分回叙事。|子猷为什么到了戴家门口却不进去？|雪夜饮酒吟诗引起访友兴致，连夜乘船写兴之浓。到门而返出人意料，末句点明兴尽，照应开头，显出率性自适。|《子猷访戴》的出处|世说新语 搜神记 聊斋志异 西京杂记
+古典戏曲|167|单刀会·刀会 西厢记·拷红 牡丹亭·惊梦 桃花扇·骂筵|曲词可抒情，宾白推进对话，科介提示动作。元杂剧通常四折，可加楔子，明清传奇分出。|《惊梦》里游园为什么能推动情节？|姹紫嫣红与断井颓垣同现，美景无人赏使杜丽娘想到青春被辜负。由观景到自觉，再由现实入梦，情感变化串起行动。|《桃花扇》的作者|孔尚任 汤显祖 王实甫 关汉卿
+乐舞书画|202|汤问 霓裳羽衣歌 李潮八分小篆歌 丹青引·赠曹将军霸|诗写艺术常把听觉转为可见的形象，也可以写观者的反应来侧面烘托。|《丹青引》为什么写真马和画马？|先写御马的神采，再写画中马如从天降，最后写两马相对。借真假难辨凸显曹霸画技，联系晚年落魄又产生身世感慨。|《丹青引》主要写哪门艺术|绘画 书法 舞蹈 琴乐
+诸子佛道|226|论语三则 养生主 对俗 行由品第一|《论语》多用语录、对话。庄子借寓言说理。区分先秦道家思想与后来道教传统。|庖丁解牛怎样表现由技入道？|起初眼中是整牛，三年后熟悉结构，后来依照空隙运刀。遇到筋骨交错处仍保持警惕，说明顺势而行也需要审慎。|《养生主》出自|庄子 孟子 老子 荀子
+礼仪职官|253|鹿鸣 君子贵玉 三荷包当官|《鹿鸣》写宴饮嘉宾。礼借乐舞、器物、座次等表达关系。古代官职用语中，授、除常指任命，黜指罢免。|《鹿鸣》如何营造待客气氛？|群鹿相呼觅食起兴，引出嘉宾共宴。鼓瑟吹笙把礼遇化为可听的场景，反复咏唱强化和乐与敬意。|官职语境中“除某官”通常指|授官 免职 退休 贬谪
+教育科举|278|孔子谈教育 劝学篇 王子安|明清常规科举中，乡试中举，会试取贡士，殿试定进士名次。注意不同朝代制度有别。|《王子安》如何讽刺功名心？|把候榜者最渴望的捷报写进醉中幻境，让得意不断升级。醒后现实与幻觉落差巨大，既写个人可笑，也揭示科举对心理的支配。|明清乡试第一名称为|解元 会元 状元 探花
+中外关系|296|大宛列传 哭晁卿衡 昆仑儿|读史传时区分亲历、转述和作者判断。地理、物产、往来路线都是分析文化接触的证据。|《大宛列传》中的物产描写有什么作用？|葡萄酒、良马等细节让远方社会变得具体。良马又联系汉朝的需求，说明物产怎样牵动使节往来与政治行动。|《大宛列传》所属史书|史记 汉书 后汉书 三国志
+农工医药|319|齐民要术序 活字印刷 华佗传 菊|科技说明文常按操作顺序组织信息。抓材料、工序、作用和适用条件，尤其留意限定语。|《活字印刷》为什么交代印数多少？|少量印刷时排版成本高，大量印刷才显效率。再看两板交替使用的说明，便能把效率判断落实到具体工序。|记录毕昇活字印刷术的作者|沈括 宋应星 贾思勰 李时珍
+岁时节日|347|正月十五夜 清明节 观竞渡 七夕和中秋 九日齐山登高 除夜有怀|上元赏灯、端午竞渡、重阳登高。节俗提供公共场景，诗人的遭遇决定具体情绪。|《九日齐山登高》中“须插满头归”只写快乐吗？|“难逢”先写欢笑难得，“须”像在劝自己尽兴。末尾回到古今同有的生命短暂，豪放语气里仍有感伤。|“九日”登高对应|重阳 上巳 上元 寒食
+服饰饮食|366|羽林郎 时世妆 晁大舍围场射猎 酒赞 酬中都小吏携斗酒双鱼于逆旅见赠 品令·茶词|读服饰与饮食，先找物件和动作，再辨身份、礼俗、交往以及作者态度。|《品令·茶词》如何写出饮茶的余味？|先写茶饼被碾碎，再写汤响如松风，由形入声。末尾把口中滋味比作故人重逢，让味觉与相知之情相通。|《时世妆》的作者|白居易 元稹 杜甫 李商隐`.split('\n').map(x=>x.split('|'))
+const names=['讲义','单选','填空','默写','文言','鉴赏','写作','错题','混合练习'],Q=[],S=JSON.parse(localStorage.yw26||'{}')
+function add(t,q,a,h='',o=[]){Q.push({t,q,a,h,o,id:Q.length})}
+chapters.forEach(([n,p,w,h,q,a,k,v],i)=>{
+let o=v.split(' ');add(1,k+'是？',o[0],'第'+(i+1)+'讲 · '+n+'　'+h,o);add(5,q,a,'课文起页 p.'+p)
+})
+function rows(t,s){s.split('\n').forEach(l=>add(t,...l.split('|')))}
+rows(1,`“他在图书馆看书”中“在”的词性是？|介词|引出地点，“在图书馆”作状语。|介词 动词 副词 连词
+“清脆的歌声”属于哪种结构？|偏正|“清脆”修饰中心语“歌声”。|偏正 联合 动宾 主谓
+“他激动得说不出话”中“说不出话”作什么成分？|补语|在“得”后补充说明激动的程度。|补语 宾语 状语 定语
+“谁说春天不会回来呢？”使用了什么手法？|反问|以疑问语气表达肯定判断。|反问 设问 夸张 借代
+“臣闻吏议逐客，窃以为过矣”中“过”的意思是？|错误|李斯开篇表明反对逐客的立场。|错误 经过 拜访 超过
+“何陋之有”属于哪种句式？|宾语前置|还原为“有何陋”，“之”提示前置。|宾语前置 被动句 判断句 主谓倒装
+“风吹草低见牛羊”中“见”读什么？|xiàn|同“现”，显现。|xiàn jiàn jiān qiàn
+“朱门酒肉臭”中用朱门指代富贵人家，属于什么手法？|借代|用有代表性的房屋特征代人。|借代 比拟 双关 反复
+哪种材料最能支持“诗人借日暮写等待”？|归禽与未归人并置|证据需要同时关联日暮和等待。|归禽与未归人并置 诗人生卒年 作品篇幅 同代作家名单
+哪种文体最适合邀请教授出席活动？|邀请函|明确受邀人、活动时间地点、邀请事项和落款。|邀请函 会议纪要 实验报告 读后感`)
+Q.forEach(x=>{if(typeof x.o==='string')x.o=x.o.split(' ')})
+rows(2,`《诗经》六义中，赋、比之外的表现手法是____。|兴|风雅颂是分类，赋比兴是表现手法。
+《国殇》属于屈原的组诗《____》。|九歌|作品礼赞为国捐躯的将士。
+《史记》的作者是____。|司马迁|列传以人物事迹为主。
+《谏逐客书》的作者是____。|李斯|以秦国历代用客的事实论证。
+《饮酒》其五的作者是____。|陶渊明|“心远”解释了何以身居人境而清静。
+《秋兴八首》的作者是____。|杜甫|组诗由夔州秋景牵出长安旧忆。
+《一剪梅·红藕香残玉簟秋》的作者是____。|李清照|“两处闲愁”把双方联系起来。
+《阿房宫赋》的作者是____。|杜牧|晚唐咏史怀古名篇。
+《连城》出自蒲松龄的《____》。|聊斋志异|文言短篇小说集。
+《牡丹亭》的作者是____。|汤显祖|杜丽娘是剧中女主人公。
+《西厢记·拷红》中被审问的丫鬟是____。|红娘|抓住她由受审转向据理反驳的过程。
+《鹿鸣》属于《诗经》二雅中的____。|小雅|宴饮诗。
+明清会试第一名称____。|会元|乡试解元，殿试状元。
+《哭晁卿衡》的作者是____。|李白|以明月沉海写友人遭难的噩耗。
+《齐民要术》的作者是____。|贾思勰|北魏农学著作。
+《九日齐山登高》的作者是____。|杜牧|不要和王维的重阳诗混淆。
+《品令·茶词》的作者是____。|黄庭坚|北宋词人。
+“突然下雨”中的“突然”作什么句子成分？|状语|修饰谓语“下雨”。
+“读完”中“完”是表结果的____语。|补|动补结构。
+议论文中用来支持论点的事实或道理叫____。|论据|论证要说明材料与观点的联系。`)
+rows(3,`君子于役，不知其期，____？|曷至哉|君子于役
+静女其姝，____。|俟我于城隅|静女
+岂曰无衣？____。（首章）|与子同袍|无衣
+袅袅兮秋风，____。|洞庭波兮木叶下|湘夫人
+身既死兮神以灵，____。|魂魄毅兮为鬼雄|国殇
+问君何能尔？____。|心远地自偏|饮酒
+采菊东篱下，____。|悠然见南山|饮酒
+人生到处知何似？____。|应似飞鸿踏雪泥|和子由渑池怀旧
+泥上偶然留指爪，____。|鸿飞那复计东西|和子由渑池怀旧
+小舟从此逝，____。|江海寄余生|临江仙
+花自飘零水自流。____，两处闲愁。|一种相思|一剪梅
+才下眉头，____。|却上心头|一剪梅
+惜春长怕花开早，____。|何况落红无数|摸鱼儿
+呦呦鹿鸣，____。（首章）|食野之苹|鹿鸣
+火树银花合，____。|星桥铁锁开|正月十五夜
+尘世难逢开口笑，____。|菊花须插满头归|九日齐山登高`)
+rows(4,`晋灵公不君。厚敛以雕墙。译句并说明“君”的用法。|晋灵公不行君道，重征赋税来装饰宫墙。“君”是名词作动词，“以”表目的。
+臣闻吏议逐客，窃以为过矣。逐词翻译“客、窃、过”。|我听说官吏们商议驱逐客卿，私下认为这错了。客指从别国来秦任职的人，窃是谦辞，过指错误。
+今乃弃黔首以资敌国，却宾客以业诸侯。译句并指出论证角度。|如今竟然抛弃百姓来帮助敌国，拒绝客卿使诸侯成就功业。却是拒绝，业有使动意味。从对手获益反证逐客有害。
+臣闻求木之长者，必固其根本。译句并解释“固”。|我听说想让树木生长，一定要使它的根稳固。固是使动用法，根本指树根。由养树引出治国。
+戍卒叫，函谷举，楚人一炬，可怜焦土。解释“举、可怜”并翻译。|戍卒呐喊起义，函谷关被攻占，楚人放了一把火，可惜宫殿化为焦土。举表被攻占，可怜意为可惜。
+秦人不暇自哀，而后人哀之。找出前置的宾语并翻译。|秦人来不及为自己悲哀，后人为他们悲哀。“自哀”即“哀自”，自是前置宾语，之指秦人。
+吾本乘兴而行，兴尽而返，何必见戴？译句并解释语气。|我本来趁着兴致出发，兴致尽了就回来，为什么一定要见戴逵呢？反问强调行动取决于自己的兴致。
+臣之所好者道也，进乎技矣。辨句式并翻译。|我所爱好的是道，已经超过一般技术了。“者……也”表判断，乎相当于“于”，在这里引出比较对象。
+技经肯綮之未尝，而况大軱乎！说明庖丁怎样用刀。|连筋脉相连、筋骨结合的地方都不曾碰到，何况大骨呢。抓住“未尝”和反问，说明依着空隙运刀。
+若止印三二本，未为简易。译句并说明“若、止”。|如果只印两三本，算不上简便。若表假设，止同“只”。联系下文大量印刷的优势。`)
+rows(6,`文体写作 · 为学院读书会写一则通知，主题为“从子猷访戴看魏晋风度”。时间地点自拟。|标题写明活动。正文交代参加对象、时间地点、预读篇目、报名方式。署主办方与发布日期。示例开头“学院读书会将于周五19时在教学楼201室举行共读活动，请参加同学提前圈出描写子猷行动的词语。”检查周五是否写明具体日期。
+文体写作 · 向校刊写一段面向新生的说明文，解释活字印刷怎样提高效率。|按制字、排版、固定、印刷、拆版复用的顺序。以两块版交替工作说明如何节约等待时间。补充少量印刷未必合算这一限制。
+文体写作 · 给外校老师写一封邀请函，请她来讲《牡丹亭》。|称谓要具体。写明邀请缘由、主题、日期、地点、讲座时长、回复方式及署名日期。自查是否站在受邀者角度提供了决策信息。
+小论文 · 《君子于役》中的黄昏怎样让等待变得可感？|中心论点可写“黄昏把看不见的等待变成每天重复的归家场景”。第一段分析日暮与牲畜归家。第二段对照人的归期未知。第三段比较两章末句，由思念转向饥渴之忧。结尾回扣日常时间与征役的冲突。
+小论文 · 比较《谏逐客书》和《谏太宗十思疏》的劝说策略。|共同点是从君主关心的国家利益入手。李斯用用客史实和重物轻人的矛盾回应眼前政令，魏征用树根、水源设喻解释长治久安。按论证起点、证据、语气逐项比较，避免只复述两篇大意。
+小论文 · 《子猷访戴》的结尾是否削弱了友情？|可主张结尾把友情落在“忽忆”与连夜行动上。引用乘船经宿说明兴致之深，再回应“到门不入显得失礼”的异议。区分世俗礼数与作品塑造的人物风度，结论保持限度。`)
+let mode=0,pool=[],pos=0
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function refresh(){
+localStorage.yw26=JSON.stringify(S)
+bar.max=Q.length;bar.value=Q.filter(x=>S[x.id]===1).length
+stat.textContent='已掌握 '+bar.value+' / '+bar.max+' 题'
+tabs.innerHTML=names.map((n,i)=>'<button class="'+(mode===i?'on':'')+'" onclick="go('+i+')">'+n+(i===7?' '+Q.filter(x=>S[x.id]===-1).length:'')+'</button>').join('')
+}
+function go(i){mode=i;refresh()
+if(!i){main.innerHTML='<h2>按讲复习</h2><p>先读课文提示，再试着回答每讲的问题。混合练习每轮抽取 10 题。</p><input type=search placeholder="查篇名、作者、知识点" oninput="findText(this.value)"><p></p><div id=list></div>';findText('');return}
+pool=i===8?[1,2,3,4,5,6].flatMap((t,j)=>shuffle(Q.filter(x=>x.t===t)).slice(0,[2,2,2,2,1,1][j])):Q.filter(x=>i===7?S[x.id]===-1:x.t===i);pos=0;show()}
+function findText(s){document.getElementById('list').innerHTML=chapters.map(([n,p,w,h,q,a,k,v],i)=>chapters[i].join('').includes(s.trim())?'<details><summary><b>'+String(i+1).padStart(2,'0')+'</b>'+n+'<small>课文从第 '+p+' 页开始</small></summary><p>'+w.split(' ').join(' · ')+'</p>'+h+'<p><b>速记</b>　'+k+'是'+v.split(' ')[0]+'。</p><button onclick="lesson('+i+')">本讲练习 →</button></details>':'').join('')||'没有找到，试试篇名中的两个字。'}
+function lesson(i){mode=8;refresh();pool=Q.filter(x=>x.id===2*i||x.id===2*i+1||x.h===chapters[i][0]||chapters[i][2].split(' ').some(w=>x.q.includes(w)||x.h===w));pos=0;show()}
+function move(d){pos+=d;show();tabs.scrollIntoView()}
+function show(){
+if(!pool.length){main.innerHTML='<section>暂无错题。答错或标为待复习的题会出现在这里。</section>';return}
+if(pos>=pool.length){main.innerHTML='<section><h2>本轮结束</h2>当前已掌握 '+pool.filter(x=>S[x.id]===1).length+' / '+pool.length+' 题。<p><button onclick="pos=0;show()">再来一遍</button><button onclick="go(7)">看错题</button><button onclick="go(8)">新一轮混合练习</button></p></section>';return}
+let {q,a,h,o,t,id}=pool[pos],long=t>=4
+main.innerHTML='<section><small>'+names[t]+'　'+(pos+1)+' / '+pool.length+'　'+(S[id]===1?'已掌握':S[id]?'待复习':'未练习')+'</small><h2>'+q+'</h2>'+(o.length?shuffle(o).map((v,i)=>'<button class=opt data-v="'+v+'">'+'ABCD'[i]+'　'+v+'</button>').join(''):(long?'<textarea id=field placeholder="写下思路，草稿自动保存在本机"></textarea><small id=count></small>':'<input id=field placeholder="输入答案，可省略标点">')+'<button class=on id=check>'+(long?'对照参考要点':'核对答案')+'</button>')+'<div id=result aria-live=polite></div></section><button '+(pos?'':'disabled')+' onclick="move(-1)">上一题</button><button class=on onclick="move(1)">'+(pos+1===pool.length?'本轮总结':'下一题 →')+'</button><button onclick="pool=shuffle(pool);pos=0;show()">乱序重练</button>'
+const clean=s=>s.replace(/[\s，。！？、,.!?《》“”]/g,'')
+function reveal(v){let ok=clean(v)===clean(a)
+if(!long){S[id]=ok?1:-1;refresh();document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;b.style.background=b.dataset.v===a?'#ccebdc':b.dataset.v===v?'#f8dadb':''})}
+result.innerHTML='<div class=note><b>'+(long?'参考要点':ok?'答对了':'再记一遍')+'</b><br>'+a+'<small>'+h+'</small></div><button onclick="markIt(-1)">待复习</button><button onclick="markIt(1)">已掌握</button><small id=msg></small>'}
+if(o.length)document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>reveal(b.dataset.v))
+else{check.onclick=()=>reveal(field.value);if(long){field.value=S['d'+id]||'';field.oninput=()=>{S['d'+id]=field.value;count.textContent=field.value.replace(/\s/g,'').length+' 字 · 本机草稿';localStorage.yw26=JSON.stringify(S)};field.oninput()}else field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)check.click()}}
+}
+function markIt(v){S[pool[pos].id]=v;refresh();msg.textContent=v===1?'已记录掌握，已移出错题本':'已加入错题本'}
+go(0)
+</script></html>
