@@ -3,7 +3,29 @@
 *{box-sizing:border-box}body{background:#f7f9f8;color:#705746;font:16px/1.7 system-ui;margin:0}main{max-width:920px;margin:auto;padding:22px 16px 60px}header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{margin-bottom:20px;font-weight:700}small,footer{font-size:13px;color:#806958}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #d8e7e3;border-radius:13px;background:white;padding:10px 14px;cursor:pointer}button:hover{border-color:#287570}button:disabled{cursor:default;opacity:.65}.primary{background:#31736d;color:white;border-color:transparent}section,article,details{padding:clamp(16px,4vw,32px);border-radius:22px;background:white;margin:14px 0}section{background:linear-gradient(115deg,#e7f8f5,#bceae5);color:#705746;position:relative;overflow:hidden}svg{position:absolute;right:-18px;top:4px;width:36%;height:95%;pointer-events:none}section button{background:#86d5cc;color:#503b30;font-weight:bold;border:none}h1,h2,h3{line-height:1.5;margin:10px 0 16px}h1{font-size:clamp(23px,5vw,36px)}h2{font-size:20px}h3{font-size:18px}#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px;margin:14px 0}.card,.opt{text-align:left;padding:18px}.card b{color:#287570;margin-right:12px}.card small{display:block;margin:6px 0}progress{width:100%;height:9px;accent-color:#65bfb9}summary{cursor:pointer;font-weight:bold}details{padding:16px}p{margin:10px 0}input,textarea,.opt{display:block;width:100%;margin:10px 0;cursor:auto}.opt{cursor:pointer;padding:13px}.good,#result{background:#c9efe8;color:#287570}.bad{background:#ffe6df;color:#943f32}#result:not(:empty){padding:16px;border-radius:14px;margin:15px 0;white-space:pre-wrap;overflow-wrap:anywhere}#result.error{background:#ffe6df;color:#943f32}footer{margin-top:24px}select{max-width:100%}button:disabled.good,button:disabled.bad{opacity:1}@media(max-width:550px){svg{width:27%;right:-9px;top:30px}section p{width:75%}nav button{padding:9px 11px}}
 
 :root{accent-color:#31736d}::selection{background:#bceae5;color:#503b30}h2,header b{color:#287570} :focus-visible{outline-color:#31736d}
-</style><main><header><span>✳　人工智能通识</span><button onclick="home()">复习首页</button></header><div id="app"></div><footer>进度保存在当前浏览器 · 练习根据课堂与教材配套资料改编，题型与数量仅供自测。</footer></main>
+</style><style>
+body.inStudy> :not(#studyTop):not(#studyBox):not(script):not(style){display:none!important}
+#studyBox[hidden]{display:none!important}
+#studyTop,#studyBox{width:min(94%,850px);margin:12px auto;font:16px/1.7 system-ui;color:#594437;overflow-wrap:anywhere;text-align:left}
+#studyTop,#studyBox .line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#studyTop{padding:5px;background:#deeee9;border-radius:16px}
+#studyTop button,#studyBox button,#studyBox select,#studyBox textarea{border:1px solid #d2e6df;background:#fff;color:#624a3c;cursor:pointer;padding:10px 13px;border-radius:12px;font:inherit;white-space:normal;max-width:100%;min-height:44px;margin:0;width:auto;box-shadow:none;opacity:1}
+#studyTop button{flex:1;background:transparent;border:0;font-weight:650;padding:9px 2px}
+#studyTop button[aria-pressed=true],#studyBox .accent{background:#286f67;color:white}
+#studyBox{padding-bottom:65px}#studyBox .tile,#studyBox .mint{border:1px solid #dbe9e3;border-radius:19px;background:#fffefd;padding:clamp(14px,3vw,25px);margin:14px 0}
+#studyBox .mint{background:linear-gradient(116deg,#d6f3eb,#eef7ef)}
+#studyBox h2,#studyBox h3{color:#553d2f;margin:8px 0 14px;line-height:1.5;font-size:20px}
+#studyBox h2{font-size:26px}#studyBox small{font-size:14px;color:#296a60}
+#studyBox .line{justify-content:space-between;gap:8px;margin:12px 0}
+#studyBox .filters,#studyGrid{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(128px,100%),1fr))}
+#studyBox select,#studyBox textarea,#studyBox .option{width:100%;display:block;text-align:left;margin:8px 0}
+#studyBox textarea{cursor:text;resize:vertical}#studyBox .pre{white-space:pre-wrap}
+#studyBox details,#studyBox .explain{background:#f3f7f3;border-radius:12px;padding:11px 13px;margin:14px 0;border:0}
+#studyBox summary{cursor:pointer;color:#24635b;font-weight:600;list-style:revert}
+#studyGrid{grid-template-columns:repeat(auto-fill,minmax(48px,1fr));max-height:42vh;overflow:auto;padding:5px}
+#studyGrid button{padding:6px 0;font-size:14px}
+#studyBox .here{outline:2px solid #286f67}#studyBox .filled{background:#e5ecef}#studyBox .win{background:#cbefe1;color:#175a48}#studyBox .miss{background:#ffe1d9;color:#853a2a}
+</style><div id=studyTop><button id=studyOld aria-pressed=true onclick="studyLab.open(false)">复习区</button><button id=studyNew aria-pressed=false onclick="studyLab.open(true)">做题区</button></div><div id=studyBox hidden></div><main><header><span>✳　人工智能通识</span><button onclick="home()">复习首页</button></header><div id="app"></div><footer>进度保存在当前浏览器 · 练习根据课堂与教材配套资料改编，题型与数量仅供自测。</footer></main>
 <script>
 const raw=`
 #感知机与异或|课堂照片 · 第四讲上
@@ -131,4 +153,124 @@ r.className=ok?'':'error';r.textContent=(ok?'答对了':'再看一遍')+'　·�
 if(x.k===1)field.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)bs[0].click()}
 }
 home()
+</script>
+<script>
+(()=>{
+const by=id=>document.getElementById('study'+id),box=by('Box'),db=[],key='practice-v2-ai-general',title='AI 通识'
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const norm=v=>String(v).normalize('NFKC').trim().replace(/\s/g,'').replaceAll('−','-').replace(/[，。！？、,!?《》“”·]/g,'').toLowerCase()
+function add(c,t,q,a,e,h,o=[],ref='',long=false){
+ db.push({id:db.length,c,t,q,a,e,h,o,ref,long})
+}
+all.forEach(x=>add(topics[x.c][0],x.k===2?(x.c===6?'编程':'论述'):['单选','填空'][x.k],x.q,x.k===2?x.e:x.a[0],x.k===2?'':x.e,[
+/更新|权重|标签/.test(x.q)?'先分清真实值和预测值，按 Δw = η(y−ŷ)x 算增量，再判断是否要加回旧权重。':'先画样本点，试着用一条直线分开两类；涉及净输入时先算加权和再加偏置。',
+'把网络拆成输入、特征提取、输出三部分，判断题目涉及哪一层或哪一步。',
+'先列出预测与实际两组数，圈出题目要求的分母。分类看类别，回归看连续数值。',
+'分别检查数据来源、模型输出、使用后果，再把风险和改进方法对应起来。',
+'找出系统的输入和预期输出，再区分规则推理、数据学习和环境交互。',
+'按采集、传输、计算和应用四步判断技术所在的位置。',
+'把变量值按执行顺序写下来。遇到循环或切片，先列出实际访问的下标。'][x.c],x.k?[]:x.a,topics[x.c][1],x.k===2))
+const first=db.length;
+["Python 选练|代码填空|a=[3,1,4,1,5]，print(a[1::2]) 输出什么？|[1,1]|从下标 1 出发，每次增加 2。|访问下标 1 和 3，两处都是 1。注意打印的是列表。","Python 选练|代码填空|s=0\\nfor i in range(4):\\n    s += i*i\\nprint(s)\\n输出什么？|14|列出 range(4) 的四个值。|0²+1²+2²+3²=14。右端点 4 不进入循环。","Python 选练|代码填空|a=[2,3]\\nb=a[:]\\nb[0]=9\\nprint(a[0])\\n输出什么？|2|比较 b=a 和 b=a[:] 的区别。|切片创建新列表，修改 b 的第一个元素不会改变 a 中的整数。","机器学习与评估|计算填空|某分类器正确检出 18 例，误报 6 例，漏报 2 例。求召回率（填百分数的数值）。|90|分母要数实际存在的正例。|① 实际正例为 18+2=20。② 召回率为 18/20=90%。误报只影响本题中的精确率计算。","感知机与异或|计算填空|w=−0.2，x=3，y=1，ŷ=−1，η=0.1。按 Δw=η(y−ŷ)x 更新后 w 是多少？|0.4|先算增量，再与旧值相加。|① 标签差为 2。② 增量为 0.1×2×3=0.6。③ 新权重为 −0.2+0.6=0.4。"].forEach(row=>{let [c,t,q,a,h,e]=row.split('|');add(c,t,q.replaceAll('\\n','\n'),a,e,h,[],'补充练习',/分析/.test(t))})
+if(title==='AI 通识')for(let x of db.slice(0,first)){
+ for(let [re,h] of [
+ [/精确率/,'先圈出模型报为阳性的样本数，用命中数除以它。'],
+ [/召回率/,'先数实际阳性样本，再看模型找回了多少。'],
+ [/卷积.*(大小|边长|尺寸|步长)/,'先加上两侧填充，再减去核宽。除以步长后向下取整，最后加 1。'],
+ [/池化/,'写出池化窗口中的所有数，再按题意选最大值或计算平均数。'],
+ [/偏置|净输入/,'逐项相乘后求和，最后加偏置。输出类别时还要看激活函数。'],
+ [/异或|XOR/,'画一个正方形，把两条对角线的端点分别标为两类。'],
+ [/KNN|近邻/,'按距离从小到大排列，先取前 K 个，再统计票数。'],
+ [/range\(/,'列出起始值，每次加上步长，达到终点就停止。'],
+ [/append/,'画出两个变量指向的列表，判断是否创建了副本。'],
+ [/代码|写函数/,'先定义输入和返回值，逐个处理元素，循环结束后统一返回。']
+ ])if(re.test(x.q)){x.h=h;break}
+}
+let mem={bad:{},flag:{},run:null},z,group='',type='',limit=10
+try{Object.assign(mem,JSON.parse(localStorage.getItem(key)||'{}'))}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(mem))}catch{by('New').textContent='当前浏览器无法保存进度'}}
+function mix(a){let b=a.slice();for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+const btn=(label,action,cls='')=>'<button type="button" class="'+cls+'" onclick="studyLab.'+action+'">'+esc(label)+'</button>'
+const choices=(a,v)=>a.map(x=>'<option '+(x===v?'selected':'')+' value="'+esc(x)+'">'+esc(x||'全部')+'</option>').join('')
+function pool(){return db.filter(x=>(!group||x.c===group)&&(!type||x.t===type))}
+function render(html){box.innerHTML=html;by('Top').scrollIntoView({block:'start'})}
+function open(b){
+ document.body.classList.toggle('inStudy',b);by('Box').hidden=!b
+ by('Old').setAttribute('aria-pressed',!b);by('New').setAttribute('aria-pressed',b)
+ if(b)home();else {box.innerHTML='';by('Top').scrollIntoView()}
+}
+function home(){
+ let a=pool(),r=mem.run,bad=db.filter(x=>mem.bad[x.id]),flags=db.filter(x=>mem.flag[x.id])
+ render('<div class="mint"><small>'+title+'　/　自测题库</small><h2>今天练什么？</h2>共 '+db.length+' 题 · '+db.filter(x=>!x.long).length+' 道客观题 · '+db.filter(x=>x.long).length+' 道自评题</div>'+
+ (r?'<div class="tile line">'+btn(r.end?'查看上轮结果':'继续上次练习 · '+(r.i+1)+'/'+r.ids.length,'resume()','accent')+'<small>新开一轮会替换这份答卷</small></div>':'')+
+ '<div class="tile"><h3>专项练习</h3><div class="filters">'+(title==='大学语文'?'':'<label>专题<select onchange="studyLab.filter(0,this.value)">'+choices(['',...new Set(db.map(x=>x.c))],group)+'</select></label>')+
+ '<label>题型<select onchange="studyLab.filter(1,this.value)">'+choices(['',...new Set(db.filter(x=>!group||x.c===group).map(x=>x.t))],type)+'</select></label><label>每轮题数<select onchange="studyLab.filter(2,this.value)">'+choices(['5','10','20','全部'],String(limit))+'</select></label></div><p>可练 '+a.length+' 题 · 可看提示，逐题核对</p><div class="line">'+btn('开始练习','begin(0)','accent')+btn('只练新增题 · '+(db.length-first),'begin(1)')+'</div></div>'+
+ '<div class="tile"><h3>综合自测</h3><p>按题型混合抽取 '+plan().length+' 题。交卷后查看解析，主观题单独自评。题量为练习设计。</p>'+btn('开始自测','begin(2)','accent')+'</div>'+
+ '<div class="tile"><h3>回顾</h3><div class="line">'+btn('错题重练 · '+bad.length,'begin(3)')+btn('标记题 · '+flags.length,'begin(4)')+'</div><p>新题库独立记录错题和草稿。原来的进度保留在复习区。</p></div>')
+}
+function plan(){
+ let order=[...new Set(db.map(x=>x.t))],groups=mix(order).map(t=>mix(db.filter(x=>x.t===t))),out=[]
+ for(let i=0;i<db.length&&out.length<20;i++)for(let a of groups)if(a[i]&&out.length<20&&(!a[i].long||out.filter(x=>x.long).length<5))out.push(a[i])
+ return out.sort((a,b)=>Number(a.long)-Number(b.long)||order.indexOf(a.t)-order.indexOf(b.t))
+}
+function begin(k){
+ let a=k===0?mix(pool()).slice(0,limit==='全部'?db.length:+limit):k===1?db.slice(first):k===2?plan():k===3?db.filter(x=>mem.bad[x.id]):k===4?db.filter(x=>mem.flag[x.id]):z.ids.filter(id=>z.ok[id]!==true).map(id=>db[id])
+ if(!a.length)return alert('这里暂时没有题目。')
+ if(mem.run&&!mem.run.end&&!confirm('开始新一轮会替换当前答卷，继续吗？'))return
+ z=mem.run={ids:a.map(x=>x.id),i:0,test:k===2,v:{},ok:{},opts:{},end:false}
+ a.forEach(x=>z.opts[x.id]=mix(x.o));draw()
+}
+const current=()=>db[z.ids[z.i]],has=id=>!!z.v[id]?.trim(),done=id=>z.ok[id]!=null
+function map(){
+ by('Grid').innerHTML=z.ids.map((id,i)=>btn((i+1)+(mem.flag[id]?'★':'')+(done(id)?z.ok[id]?'✓':'×':has(id)?'·':''),'jump('+i+')',(i===z.i?'here ':'')+(done(id)?z.ok[id]?'win':'miss':has(id)?'filled':''))).join('')
+ by('Status').textContent='答题卡 · 已填 '+z.ids.filter(has).length+' / '+z.ids.length+'　点题号跳转'
+}
+function match(x,v){
+ if(!v.trim())return false
+ if(x.o.length)return v===x.o[0]
+ if(x.t==='代码填空'||x.q.includes('print('))return v.replace(/\s/g,'')===x.a.replace(/\s/g,'')
+ if(x.t==='计算填空')return /^[-+]?([0-9]+(\.[0-9]*)?|\.[0-9]+)$/.test(norm(v))&&!/[,，]/.test(v)&&+norm(v)===+x.a
+ let s=norm(v)
+ return x.a.split('/').some(a=>norm(a)===s||(/^-?\d+(\.\d+)?$/.test(a)&&/^-?\d+(\.\d+)?$/.test(s)&&+a===+s))||(x.a==='0.5/½'&&s==='1/2')
+}
+function grade(id,b){z.ok[id]=b;if(b)delete mem.bad[id];else mem.bad[id]=1}
+function draw(){
+ save()
+ let x=current(),id=x.id,v=z.v[id]||'',locked=done(id)||z.end,sol=locked||z.view===id,opts=z.opts[id]
+ let h='<div class="line">'+btn('题库','home()')+'<small>'+(z.test?'综合自测':'逐题练习')+' · '+(z.i+1)+' / '+z.ids.length+'</small>'+btn(mem.flag[id]?'★ 已标记':'☆ 标记','flag()')+'</div><details><summary id=studyStatus></summary><div id=studyGrid></div></details><div class="tile"><small>'+esc(x.c===x.t?x.t:x.c+'　/　'+x.t)+'</small><h3 class="pre">'+esc(x.q)+'</h3>'
+ if(!z.test&&!sol)h+='<details><summary>没有思路？看第一步</summary><div class="pre">'+esc(x.h)+'</div></details>'
+ if(opts.length)h+=opts.map((o,i)=>'<button class="option '+(sol&&o===x.o[0]?'win':v===o?sol?'miss':'filled':'')+'" '+(locked?'disabled':'')+' aria-pressed="'+(o===v)+'" onclick="studyLab.select('+i+')">'+'ABCDEFG'[i]+'　'+esc(o)+(v===o?'　✓ 已选':'')+'</button>').join('')
+ else h+='<textarea id="studyField" aria-label="作答" rows="'+(x.long?7:2)+'" '+(locked?'readonly':'')+' placeholder="'+(x.long?'先试着写下要点，草稿会自动保存':'输入答案')+'" oninput="studyLab.input(this.value)">'+esc(v)+'</textarea>'
+ if(!sol&&!z.test)h+=btn(x.long?'对照参考答案':'核对答案','check()','accent')
+ if(sol){
+ h+='<div class="explain pre"><b>'+(x.long?'参考答案':z.ok[id]?'回答正确':'再练一次')+'</b>\n'+esc(x.a)+(x.e?'\n\n'+esc(x.e):'')+(x.ref?'\n\n'+esc(x.ref):'')+'</div>'
+ if(x.t==='默写'&&!z.ok[id]&&v){let a=norm(x.a),b=norm(v),p=0;while(p<a.length&&a[p]===b[p])p++;h+='<p>首处不同在第 '+(p+1)+' 字。你写的是「'+esc(b[p]||'缺字')+'」，此处'+(a[p]?'应为「'+esc(a[p])+'」。':'多写了字。')+'</p>'}
+ if(x.long)h+='<p>核对关键词、论证过程与例子后自评。'+(done(id)?z.ok[id]?'已掌握':'待重练':'')+'</p><div class="line">'+btn('还不会','rate(false)')+btn('已掌握','rate(true)','accent')+'</div>'
+ }
+ h+='</div><div class="line">'+(z.i?btn('上一题','jump('+(z.i-1)+')'):'')+(z.i+1<z.ids.length?btn('下一题 →','jump('+(z.i+1)+')','accent'):'')+btn(z.end?'回到结果':z.test?'交卷':'结束本轮','finish()')+'</div>'
+ render(h);map();if(sol&&!z.end)box.querySelector('.explain').scrollIntoView({block:'nearest'})
+}
+function check(){
+ let x=current()
+ if(x.long)z.view=x.id
+ else if(!has(x.id))return alert('先填一个答案，或跳到下一题。')
+ else grade(x.id,match(x,z.v[x.id]))
+ draw()
+}
+function finish(){
+ if(!z.end){
+ let n=z.ids.filter(i=>!has(i)&&!done(i)).length
+ if(!confirm('还有 '+n+' 题未填。结束后未答客观题计入错题，主观题可继续自评。确定结束？'))return
+ z.end=true
+ for(let i of z.ids)if(!done(i)&&!db[i].long)grade(i,match(db[i],z.v[i]||''))
+ }
+ result()
+}
+function result(){
+ save();let obj=z.ids.filter(i=>!db[i].long),sub=z.ids.filter(i=>db[i].long),ok=a=>a.filter(i=>z.ok[i]).length
+ render('<div class="mint"><small>本轮结果</small><h2>'+(obj.length?'客观题答对 '+ok(obj)+' / '+obj.length:'主观题自评')+'</h2>'+(sub.length?'主观题已掌握 '+ok(sub)+' / '+sub.length+' · 待自评 '+sub.filter(i=>!done(i)).length:'')+'</div><div class="line">'+btn('返回题库','home()')+(ok(z.ids)<z.ids.length?btn('重练错题及待自评题','begin(5)','accent'):'')+'</div><p>点题目查看解析或自评</p>'+z.ids.map((id,i)=>btn((i+1)+' · '+(!done(id)?'待自评':z.ok[id]?'✓':'×')+'　'+db[id].q.slice(0,52),'jump('+i+')','option '+(!done(id)?'':z.ok[id]?'win':'miss'))).join(''))
+}
+window.studyLab={open,home,begin,check,finish,filter(k,v){if(k===0){group=v;type=''}else if(k===1)type=v;else limit=v;home()},resume(){z=mem.run;z.end?result():draw()},input(v){z.v[current().id]=v;save();map()},select(i){let id=current().id;z.v[id]=z.opts[id][i];z.test?draw():check()},jump(i){z.i=i;delete z.view;draw()},flag(){let id=current().id;mem.flag[id]=!mem.flag[id];draw()},rate(b){grade(current().id,b);draw()}}
+if(location.hash==='#practice')open(true)
+})()
 </script></html>
